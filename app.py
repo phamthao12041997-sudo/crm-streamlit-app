@@ -218,7 +218,7 @@ with tab4:
                     - Dữ liệu CSKH (customer_interaction): {interactions}
                     Câu hỏi: {user_question}
                     """
-                    response = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+                    response = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
                     st.success("Phân tích hoàn tất!")
                     st.markdown(response.text)
                 except Exception as e:
