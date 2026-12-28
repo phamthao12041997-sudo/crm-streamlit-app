@@ -120,7 +120,6 @@ with tab2:
 
             if submitted_order:
                 try:
-                    # 1. Lưu bảng orders
                     order_data = {
                         "customer_id": cust_options[sel_cust],
                         "marketplace_id": mkt_options[sel_mkt],
@@ -129,11 +128,4 @@ with tab2:
                         "order_status": order_status
                     }
                     res_order = supabase.table("orders").insert(order_data).execute()
-                    new_order_id = res_order.data[0]["order_id"]
-
-                    # 2. Lưu bảng order_detail
-                    detail_data = {
-                        "order_id": new_order_id,
-                        "product_id": prod_options[sel_prod]["product_id"],
-                        "quantity": int(quantity),
-                        "unit_
+                    new_order_id = res_order.data[0]["order
